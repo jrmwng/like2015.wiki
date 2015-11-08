@@ -9,3 +9,7 @@ Prevailing implementations of `atomic_shared_ptr<T>` use spin-lock and mutex for
 ## `shared_ptr<T>` and `weak_ptr<T>`
 
 Existing implementations (BOOST and Microsoft) of `shared_ptr<T>` use 2 volatile variables (1 for shared_ptr and 1 for weak_ptr) for reference counting. My implementation (`like::shared_ptr<T>`) combines the 2 variables into 1, resulting in less LOCK-prefix instructions executed (theoretically and hopefully; please check what are less). The trade-off is to use 16-bit (for example) instead of 32-bit for each reference counting.
+
+## `sudoku_t<sudoku_9x9_traits>`
+
+It is a Sudoku solver using pre-emptive set technique only. It solves most human playable Sudoku puzzles in about 0.85 million CPU cycles with single thread and [Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz](http://ark.intel.com/products/65509/Intel-Core-i5-3330-Processor-6M-Cache-up-to-3_20-GHz), though initial implementation spends about 10 million CPU cycles.
