@@ -2,10 +2,10 @@
 
 This repository contains some codes (interfaces and implementations) I like in the year 2015. They are relatively mature that satisfying my existing needs. Therefore, they should be simple, practical and efficient in some senses.
 
-## `atomic_shared_ptr<T>` (and `atomic_weak_ptr<T>`)
+## `atomic_shared_ptr<T>` and `atomic_weak_ptr<T>`
 
 Prevailing implementations of `atomic_shared_ptr<T>` use spin-lock and mutex for exclusive access. My implementation (`like::atomic_shared_ptr<T>`) is to use shared-lock for reader access (1 LOCK-prefix instruction is used to acquire a lock and 1 LOCK-prefix instruction is used to increment reference count) and lock-synchronization for writer access (1 LOCK-prefix instruction is used to decrement reference count). With less locked time and fewer LOCK-prefix instructions (you should check what is less and what are fewer). It should be better than most implementations today. (BTW, IA32 CPU and WB memory)
 
-## `shared_ptr<T>`
+## `shared_ptr<T>` and `weak_ptr<T>`
 
 Existing implementations (BOOST and Microsoft) of `shared_ptr<T>` use 2 volatile variables (1 for shared_ptr and 1 for weak_ptr) for reference counting. My implementation (`like::shared_ptr<T>`) combines the 2 variables into 1, resulting in less LOCK-prefix instructions executed (theoretically and hopefully; please check what are less). The trade-off is to use 16-bit (for example) instead of 32-bit for each reference counting.
