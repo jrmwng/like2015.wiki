@@ -20,7 +20,7 @@ Existing implementations (BOOST and Microsoft) of `shared_ptr<T>` use 2 volatile
 
 ### `sudoku_t<sudoku_9x9_traits>`
 
-It is a Sudoku solver using pre-emptive set technique in single function call only. It solves most human playable Sudoku puzzles in about 0.85 million CPU cycles with single thread and [Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz](http://ark.intel.com/products/65509/Intel-Core-i5-3330-Processor-6M-Cache-up-to-3_20-GHz), though initial implementation spends about 10 million CPU cycles. Three optimizations were done for ~12x performance gain. The first optimization used SSE instructions to process 8 combinations in one iteration instead of 8 iterations. The second optimization eliminates some batches of 8-iteration and 64-iteration. The third optimization replaced some cache accesses with register accesses.
+It is a Sudoku solver using pre-emptive set technique in single function call only. It solves most human playable Sudoku puzzles in about 0.85 million CPU cycles with single thread and [Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz](http://ark.intel.com/products/65509/Intel-Core-i5-3330-Processor-6M-Cache-up-to-3_20-GHz), though initial implementation spends about 10 million CPU cycles. Three optimizations were done with ~12x performance gain. The first optimization used SSE instructions to process 8 combinations in one iteration instead of 8 iterations. The second optimization eliminates some batches of 8-iteration and 64-iteration. The third optimization replaced some cache accesses with register accesses.
 
 By the way, it can be customized for constraints in irregular shape (non-3x3 block).
 
@@ -28,9 +28,12 @@ By the way, it can be customized for constraints in irregular shape (non-3x3 blo
 
 ## [xmm_ptr](https://github.com/jrmwng/like2015/blob/master/like2015/xmm_ptr.h)
 
-`xmm_ptr` realizes the concept of utilizing XMM registers as an alternate to general registers, though only pointer is envisioned. Its interface is similar to that of std::tuple. For example,
+`xmm_ptr` realizes the concept of utilizing XMM registers as an alternate of general registers, though only pointer is envisioned. Its interface is similar to that of std::tuple. For example,
 
-    like::xmm_ptr<unsigned char const, char> xmmPtr(pInput, pOutput);
+    typedef like::xmm_ptr<unsigned char const, char> ptr_type;
+    ptr_type xmmPtr(pInput, pOutput);
     
-    unsigned char const *pInputX  = get_ptr<0>(xmmPtr);
-             char       *pOutputX = get_ptr<1>(xmmPtr);
+    unsigned char const *pInputX  = get_ptr<0>(xmmPtr); // get first pointer
+             char       *pOutputX = get_ptr<1>(xmmPtr); // get second pointer
+    
+    xmmPtr += ptr_type(16, 16) * 2; // advance pointers
