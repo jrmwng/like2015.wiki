@@ -8,7 +8,7 @@ This repository contains some codes (interfaces and implementations) I like in t
 
 ### `atomic_shared_ptr<T>` and `atomic_weak_ptr<T>`
 
-Prevailing implementations of `atomic_shared_ptr<T>` use spin-lock and mutex for exclusive access. This implementation (`like::atomic_shared_ptr<T>`) uses shared-lock for reader access (At most 1 LOCK-prefix instruction is used to acquire a lock and 1 LOCK-prefix instruction is used to increment reference count) and lock-synchronization for writer access (1 LOCK-prefix instruction is used to decrement reference count). With less locked time and fewer LOCK-prefix instructions (please check what is less and what are fewer). It should be better than most implementations today. (BTW, IA32 CPU and WB memory)
+Prevailing implementations of `atomic_shared_ptr<T>` use spin-lock and mutex for exclusive access. This implementation (`like::atomic_shared_ptr<T>`) uses shared-lock for reader access (At least no LOCK-prefix instruction is used to acquire a lock and 1 LOCK-prefix instruction is used to increment reference count) and lock-synchronization for writer access (1 LOCK-prefix instruction is used to decrement reference count). With less locked time and fewer LOCK-prefix instructions (please check what is less and what are fewer). It should be better than most implementations today. (BTW, IA32 CPU and WB memory)
 
 ### `shared_ptr<T>` and `weak_ptr<T>`
 
