@@ -71,4 +71,4 @@ By the way, it can be customized for constraints in irregular shape (non-3x3 blo
 `like::order_by` provides a simple interface to specifying ordering of elements.
 
     std::sort(std::begin(astPos), std::end(astPos), like::order_by(&coord_t::y));
-    std::sort(std::begin(astLine), std::end(astLine), like::order_by(like::member<int>(&line_t::start, &coord_t::x)));
+    std::sort(std::begin(astLine), std::end(astLine), like::order_by(like::member(&line_t::start, &coord_t::x)));
