@@ -63,8 +63,8 @@ By the way, it can be customized for constraints in irregular shape (non-3x3 blo
     coord_t astPos[10];
     int anStartX[10];
     
-    std::transform(std::cbegin(astLine), std::cend(astLine), astPos, like::member<coord_t>(&line_t::end));
-    std::transform(std::cbegin(astLine), std::cend(astLine), anStartX, like::member<int>(&line_t::start, &coord_t::x));
+    std::transform(std::cbegin(astLine), std::cend(astLine), astPos, like::member(&line_t::end));
+    std::transform(std::cbegin(astLine), std::cend(astLine), anStartX, like::member(&line_t::start, &coord_t::x));
 
 ### `like::order_by`
 
